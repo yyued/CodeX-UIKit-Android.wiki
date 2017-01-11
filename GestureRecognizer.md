@@ -16,7 +16,33 @@
 
 ## Tap
 ### 识别规则
-Touch Down 时记录初始位置，Touch Move 时记录 move 位置，一旦 move 超出 x-22,x22,y-22,y22 矩阵时，标记为 Failed。
-Touch Up 时记录终止位置，与 Touch Down 时记录的位置比较，如果在 x-22,x22,y-22,y22 矩阵内，标记为 Ended，否则标记为 Failed。
+* Touch Down 时记录初始位置。
+* Touch Move 时记录 move 位置，一旦 move 超出 x-22,x+22,y-22,y+22 矩阵时，标记为 Failed。
+* Touch Up 时记录终止位置，与 Touch Down 时记录的位置比较，如果在 x-22,x+22,y-22,y+22 矩阵内，标记为 Ended，否则标记为 Failed。
+* 要求多次点击时，两次识别完成之间不得大于 0.3s 有效。
 ### 事件发送
-Touch Up & Ended 时触发 Action，发送 Ended 事件。
+* Touch Up & Ended 时触发 Action，发送 Ended 事件。
+
+## LongPress
+### 识别规则 
+* 只能识别一次点击
+* Touch Down 时记录位置，设置计时器（计时终点为 minimumPressDuration, default is 0.5s）。
+* Touch Move 时记录 move 位置，一旦 move 超出 x-f,x+f,y-f,y+f 矩阵时，标记为 Failed。(f = allowableMovement, default is 10.)
+* 除非除记为 Failed，当计时器结束时，标记为 Began。
+### 后续事件
+* Touch Move 时标记为 Changed。
+* Touch Up 时标记为 Ended。
+### 事件发送
+* 发送 Began / Changed / Ended 三种事件。
+
+## Pan
+### 识别规则 
+* Touch Down 时记录位置
+* Touch Move 时记录 move 位置，一旦 move 超出 x-22,x+22,y-22,y+22 矩阵时，标记为 Began。
+### 后续事件
+* Touch Move 时标记为 Changed。
+* Touch Up 时标记为 Ended。
+### 事件发送
+* 发送 Began / Changed / Ended 三种事件。
+### 附加属性
+* velocity (Point/Second)
