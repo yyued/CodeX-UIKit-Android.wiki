@@ -46,3 +46,36 @@
 * 发送 Began / Changed / Ended 三种事件。
 ### 附加属性
 * velocity (Point/Second)
+
+## Swipe
+### 识别规则
+* Touch Down 时记录位置
+* Touch Move 时记录 move 位置以及时间，计算 （位置 / 时间），与标准值对比，大于标准值时，标记为 Ended。
+* 标准值参考 Direction, Up = Y (-44.0 / 1.0) Direction; Up = Y (+44.0 / 1.0); Direction, Left = X (-44.0 / 1.0);  Direction, Right = X (+44.0 / 1.0)。
+* 当同时存在 Pan 手势时，优先识别 Pan。
+### 事件发送
+* 发送 Ended 事件
+
+## Pinch
+### 识别规则
+* Touch Down 时记录位置，如果手指数目不等于 2 时，标记为 Failed。
+* Touch Move 时记录 move 位置，一旦任一手指 move 超出 x-22,x+22,y-22,y+22 矩阵时，标记为 Began。
+### 后续事件
+* Touch Move 时标记为 Changed。
+* Touch Up 时标记为 Ended。
+### 事件发送
+* 发送 Began / Changed / Ended 三种事件。
+### 附加属性
+* scale (Point/Screen.frame)
+
+## Rotate
+### 识别规则
+* Touch Down 时记录位置，如果手指数目不等于 2 时，标记为 Failed。
+* Touch Move 时记录 move 位置，一旦任一手指 move 沿标准圆路径移动时，标记为 Began。
+### 后续事件
+* Touch Move 时标记为 Changed。
+* Touch Up 时标记为 Ended。
+### 事件发送
+* 发送 Began / Changed / Ended 三种事件。
+### 附加属性
+* rotate (Radius/Second)
